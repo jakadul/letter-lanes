@@ -6,8 +6,9 @@ export function rivalBadge(rival) {
 
 /** last: { frame, words, marks } for the rival's latest revealed frame, or null before the first. */
 export function renderRivalCard(el, { rival, last }) {
+  const markBox = (m) => `<span class="rc-mark${m === 'X' ? ' strike' : m === '/' ? ' spare' : ''}">${m}</span>`;
   const lastLine = last
-    ? `Frame ${last.frame + 1}: ${last.words.map((w) => (w ? `<span class="word">${w.toUpperCase()}</span>` : 'gutter')).join(' · ')} &nbsp;<b>${last.marks.join(' ')}</b>`
+    ? `<span class="rc-label">FRAME ${last.frame + 1}</span> ${last.words.map((w) => (w ? `<span class="word">${w.toUpperCase()}</span>` : 'gutter')).join(' · ')} ${last.marks.map(markBox).join('')}`
     : `“${rival.quote}”`;
   el.innerHTML = `
     <div class="rc-top">
