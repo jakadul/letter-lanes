@@ -56,6 +56,7 @@
 .wl-row { display: grid; grid-template-columns: 24px 1fr 48px; align-items: center; gap: 6px; font-size: 16px; font-weight: 800; padding: 3px 0; border-bottom: 1px dashed rgba(188, 174, 232, 0.2); }
 .wl-frame { font-family: 'Righteous', sans-serif; color: var(--muted); }
 .wl-words { font-family: 'Righteous', sans-serif; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wl-words.tight { font-size: 14px; letter-spacing: 0.4px; }
 .wl-mark { font-family: 'Bungee', Impact, sans-serif; text-align: right; }
 .wl-mark.strike { color: var(--pink); }
 .wl-mark.spare { color: var(--cyan); }
