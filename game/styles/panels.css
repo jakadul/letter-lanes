@@ -1,6 +1,6 @@
 /* Side panels: the frame card, your rival, your lines on the left; the rules and the leave read on the right. */
 
-.panel { position: absolute; top: 158px; height: 588px; display: flex; flex-direction: column; gap: 10px; }
+.panel { position: absolute; top: 158px; height: 588px; display: flex; flex-direction: column; gap: 8px; }
 .left-panel { left: 20px; width: 252px; }
 .right-panel { left: 938px; width: 322px; }
 
@@ -63,13 +63,15 @@
 .wl-empty { color: var(--muted); font-size: 15px; }
 
 /* Rules */
-.rules h2 { font-size: 21px; color: var(--yellow); text-shadow: 0 0 10px rgba(255, 210, 63, 0.45); }
+.rules { padding-top: 10px; padding-bottom: 10px; }
+.rules h2 { font-size: 21px; color: var(--yellow); text-shadow: 0 0 10px rgba(255, 210, 63, 0.45); margin-bottom: 5px; }
 .rules ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
 .rules li {
   counter-increment: step;
   position: relative;
-  padding: 0 0 9px 42px;
-  font-size: 18px;
+  min-height: 35px;
+  padding: 0 0 7px 42px;
+  font-size: 17.5px;
   font-weight: 700;
   line-height: 1.25;
 }
@@ -78,19 +80,19 @@
   position: absolute;
   left: 0;
   top: -1px;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: var(--pink);
   color: #fff;
   font-family: 'Bungee', Impact, sans-serif;
-  font-size: 17px;
-  line-height: 31px;
+  font-size: 16px;
+  line-height: 29px;
   text-align: center;
   box-shadow: 0 0 10px rgba(255, 62, 165, 0.7);
 }
 .rules li b { color: var(--cyan); }
-.marks-key { display: flex; flex-direction: column; gap: 7px; margin-top: 3px; padding-top: 10px; border-top: 1px solid rgba(188, 174, 232, 0.25); }
+.marks-key { display: flex; flex-direction: column; gap: 5px; margin-top: 0; padding-top: 8px; border-top: 1px solid rgba(188, 174, 232, 0.25); }
 .marks-key > div { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; line-height: 1.2; }
 .marks-key b { color: #fff; }
 .mark {
@@ -99,10 +101,35 @@
 }
 .mark.strike { background: var(--pink); color: #fff; }
 .mark.spare { background: var(--cyan); color: #04161e; }
+.twist {
+  margin: 8px 0 0;
+  padding: 7px 10px 8px;
+  border-radius: 10px;
+  background: rgba(255, 62, 165, 0.12);
+  border: 2px dashed rgba(255, 62, 165, 0.75);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.twist-tag {
+  display: inline-block;
+  margin-right: 7px;
+  padding: 2px 7px 1px;
+  border-radius: 6px;
+  background: var(--pink);
+  color: #fff;
+  font-family: 'Bungee', Impact, sans-serif;
+  font-size: 12.5px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+.twist b { color: var(--yellow); }
+.twist .nowrap { white-space: nowrap; }
 .scoring-note { margin: 9px 0 0; font-size: 14.5px; color: var(--muted); font-weight: 700; line-height: 1.3; }
 
 /* Leave read */
-.leave-read { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.leave-read { flex: 1; display: flex; flex-direction: column; gap: 6px; padding-top: 10px; padding-bottom: 10px; }
 .leave-read h2 { font-size: 19px; color: var(--cyan); margin: 0; }
 .lr-sub { font-size: 15.5px; font-weight: 700; color: var(--muted); line-height: 1.3; }
 .lr-pins { display: flex; flex-wrap: wrap; gap: 5px; min-height: 44px; }
@@ -112,6 +139,8 @@
   color: #1f1438; font-family: 'Bungee', Impact, sans-serif; font-size: 19px; line-height: 46px; text-align: center;
   box-shadow: inset 0 7px 0 -4px #d7263d;
 }
+.lr-pins.many { gap: 4px; }
+.lr-pins.many .lr-pin { width: 24px; height: 36px; border-radius: 11px 11px 7px 7px; font-size: 15px; line-height: 40px; box-shadow: inset 0 6px 0 -4px #d7263d; }
 .lr-verdict {
   align-self: flex-start;
   padding: 6px 14px 5px;

@@ -15,7 +15,7 @@ export function renderLeaveRead(el, read) {
   el.innerHTML = `
     <h2>${read.title}</h2>
     <div class="lr-sub">${read.sub}</div>
-    <div class="lr-pins">${pins}</div>
+    <div class="lr-pins${read.leave.length > 7 ? ' many' : ''}">${pins}</div>
     <div class="lr-verdict ${read.verdict === 'spare' || read.verdict === 'swept' ? 'clear' : read.verdict}">${VERDICTS[read.verdict]}</div>
     <div class="lr-note">${read.note}</div>`;
 }
