@@ -1,0 +1,102 @@
+/* The overhead scoreboard: a dark monitor with ten frames per bowler, marks in the small boxes. */
+
+.scoreboard {
+  position: absolute;
+  left: 266px;
+  top: 0;
+  width: 974px;
+  height: 138px;
+  padding: 6px;
+  border-radius: 14px;
+  background: linear-gradient(#06222f, #041821);
+  border: 3px solid var(--cyan);
+  box-shadow: 0 0 16px rgba(41, 231, 255, 0.45), inset 0 0 30px rgba(41, 231, 255, 0.12);
+}
+
+.sb-grid {
+  display: grid;
+  grid-template-columns: 128px repeat(9, 1fr) 98px 84px;
+  grid-template-rows: 20px 51px 51px;
+  gap: 2px;
+  height: 100%;
+}
+
+.sb-head {
+  font-family: 'Righteous', sans-serif;
+  font-size: 15px;
+  line-height: 20px;
+  text-align: center;
+  color: #7fdcea;
+  background: rgba(41, 231, 255, 0.1);
+  border-radius: 4px;
+}
+
+.sb-head.now { background: var(--yellow); color: #1b1203; }
+
+.sb-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 8px;
+  font-family: 'Bungee', Impact, sans-serif;
+  font-size: 17px;
+  white-space: nowrap;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.sb-name.you { color: var(--yellow); background: rgba(255, 210, 63, 0.12); }
+.sb-name.rival { background: rgba(255, 255, 255, 0.06); }
+.sb-name .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; box-shadow: 0 0 8px currentColor; }
+
+.sb-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(41, 231, 255, 0.25);
+  overflow: hidden;
+}
+
+.sb-frame.now { border: 2px solid var(--yellow); box-shadow: 0 0 10px rgba(255, 210, 63, 0.6); }
+
+.sb-balls { display: flex; justify-content: flex-end; height: 24px; }
+
+.sb-ball {
+  width: 24px;
+  height: 24px;
+  border-left: 1px solid rgba(41, 231, 255, 0.3);
+  border-bottom: 1px solid rgba(41, 231, 255, 0.3);
+  font-family: 'Bungee', Impact, sans-serif;
+  font-size: 17px;
+  line-height: 25px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.sb-ball.strike { color: #fff; background: var(--pink); text-shadow: 0 0 6px #fff; }
+.sb-ball.spare { color: #04161e; background: var(--cyan); }
+.sb-ball.miss { color: #7f8ea0; }
+
+.sb-total {
+  flex: 1;
+  font-family: 'Bungee', Impact, sans-serif;
+  font-size: 20px;
+  line-height: 26px;
+  text-align: center;
+  color: var(--yellow);
+}
+
+.sb-sum {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bungee', Impact, sans-serif;
+  font-size: 30px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.sb-sum.you { color: var(--yellow); text-shadow: 0 0 10px rgba(255, 210, 63, 0.7); }
+.sb-sum.rival { color: #e7e2ff; }

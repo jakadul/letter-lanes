@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Letter Lanes · Word Bowling</title>
+  <meta name="description" content="Word bowling. Spell a word with the letters on the pins and every pin you spelled falls. Clear the leave for a spare; all ten in one word is a strike.">
+  <link rel="stylesheet" href="styles/stage.css">
+  <link rel="stylesheet" href="styles/scoreboard.css">
+  <link rel="stylesheet" href="styles/panels.css">
+  <link rel="stylesheet" href="styles/tray.css">
+  <link rel="stylesheet" href="styles/overlays.css">
+</head>
+<body>
+  <div id="stage" class="stage">
+    <header class="marquee">
+      <div class="logo" aria-label="Letter Lanes, word bowling">
+        <div class="logo-script">Letter</div>
+        <div class="logo-block">LANES</div>
+        <div class="logo-tag">word bowling</div>
+      </div>
+      <div id="scoreboard" class="scoreboard"></div>
+    </header>
+
+    <aside class="panel left-panel">
+      <section id="frame-card" class="card frame-card"></section>
+      <section id="rival-card" class="card rival-card"></section>
+      <section id="word-log" class="card word-log"></section>
+    </aside>
+
+    <main class="lane-wrap">
+      <canvas id="lane" width="1280" height="980" aria-label="The lane and its ten letter pins"></canvas>
+      <div id="banner" class="banner"></div>
+    </main>
+
+    <aside class="panel right-panel">
+      <section class="card rules">
+        <h2>How to bowl a word</h2>
+        <ol>
+          <li><b>Spell</b> a word with the letters on the pins.</li>
+          <li><b>Roll</b> it: every pin you spelled falls.</li>
+          <li><b>Ball 2:</b> spell a word from the pins left standing.</li>
+        </ol>
+        <div class="marks-key">
+          <div><span class="mark strike">X</span><span><b>Strike</b> all 10 pins in one word</span></div>
+          <div><span class="mark spare">/</span><span><b>Spare</b> the whole leave in one word</span></div>
+        </div>
+        <p class="scoring-note">Real tenpin scoring: a strike adds your next two balls, a spare your next one.</p>
+      </section>
+      <section id="leave-read" class="card leave-read"></section>
+    </aside>
+
+    <section class="tray">
+      <div id="word-tray" class="word-tray"></div>
+      <div id="feedback" class="feedback"></div>
+    </section>
+
+    <nav id="controls" class="controls" aria-label="Controls">
+      <button type="button" data-action="spell" class="spell"><kbd>A–Z</kbd> spell, or click pins</button>
+      <button type="button" data-action="roll"><kbd>Enter</kbd> roll</button>
+      <button type="button" data-action="undo"><kbd>⌫</kbd> undo</button>
+      <button type="button" data-action="shuffle"><kbd>Space</kbd> shuffle</button>
+      <button type="button" data-action="coach"><kbd>Tab</kbd> coach</button>
+      <button type="button" data-action="gutter"><kbd>Esc</kbd> gutter ball</button>
+      <button type="button" data-action="mute" class="mute" aria-label="Sound on or off">♪</button>
+    </nav>
+
+    <div id="overlay" class="overlay"></div>
+    <div id="loading" class="loading">Racking the pins…</div>
+  </div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

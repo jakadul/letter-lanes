@@ -1,0 +1,128 @@
+/* Everything that pops up over the alley: the result banner, the frame reveal card, the title and the final card. */
+
+.banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 262px;
+  text-align: center;
+  font-family: 'Bungee', Impact, sans-serif;
+  font-size: 86px;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.banner small { display: block; margin-top: 8px; font-family: 'Righteous', sans-serif; font-size: 26px; letter-spacing: 2px; }
+.banner.show { animation: banner-pop 1.6s ease-out forwards; }
+.banner.hold { opacity: 1; transform: scale(1); }
+.banner.strike { color: #fff; text-shadow: 0 0 8px var(--pink), 0 0 24px var(--pink), 0 0 48px var(--pink), 0 6px 0 #7a0e4a; }
+.banner.spare { color: #fff; text-shadow: 0 0 8px var(--cyan), 0 0 24px var(--cyan), 0 0 44px var(--cyan), 0 6px 0 #075a66; }
+.banner.pins { color: var(--yellow); font-size: 70px; text-shadow: 0 0 14px rgba(255, 210, 63, 0.8), 0 5px 0 #6d4b00; }
+.banner.split { color: #fff; font-size: 70px; text-shadow: 0 0 10px var(--red), 0 0 30px var(--red), 0 5px 0 #6a0d18; }
+.banner.gutter { color: #d6d0ea; font-size: 64px; text-shadow: 0 5px 0 #2d2350; }
+.banner.refuse { color: #fff; font-size: 48px; text-shadow: 0 0 10px var(--red), 0 0 26px var(--red); }
+
+@keyframes banner-pop {
+  0% { opacity: 0; transform: scale(0.4) rotate(-6deg); }
+  14% { opacity: 1; transform: scale(1.12) rotate(2deg); }
+  24% { transform: scale(1) rotate(0); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.04); }
+}
+
+.overlay { position: absolute; inset: 0; display: none; z-index: 20; }
+.overlay.open { display: block; }
+.overlay.dim { background: rgba(8, 4, 20, 0.93); }
+
+/* Frame reveal: a card over the lane once a frame is done. */
+.reveal {
+  position: absolute;
+  left: 306px;
+  top: 196px;
+  width: 600px;
+  padding: 20px 26px 22px;
+  border-radius: 20px;
+  background: rgba(17, 10, 38, 0.97);
+  border: 3px solid var(--yellow);
+  box-shadow: 0 0 30px rgba(255, 210, 63, 0.35), 0 20px 50px rgba(0, 0, 0, 0.7);
+  text-align: center;
+}
+
+.reveal h2 { margin: 0; font-family: 'Righteous', sans-serif; font-weight: 400; font-size: 20px; letter-spacing: 3px; color: var(--muted); }
+.reveal .label { margin-top: 12px; font-family: 'Righteous', sans-serif; font-size: 16px; letter-spacing: 3px; color: var(--cyan); }
+.reveal .word-tiles { display: flex; justify-content: center; gap: 5px; margin-top: 8px; }
+.reveal .word-tiles .tile { width: 46px; height: 52px; font-size: 29px; line-height: 56px; }
+.reveal .pro { margin-top: 10px; font-size: 19px; font-weight: 800; }
+.reveal .pro b { font-family: 'Righteous', sans-serif; letter-spacing: 1px; color: var(--yellow); }
+.reveal .frame-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.reveal .side { padding: 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); }
+.reveal .side .who { font-family: 'Bungee', Impact, sans-serif; font-size: 16px; }
+.reveal .side .rolled { margin-top: 4px; font-family: 'Righteous', sans-serif; font-size: 18px; letter-spacing: 1px; text-transform: uppercase; }
+.reveal .side .marks { margin-top: 4px; font-family: 'Bungee', Impact, sans-serif; font-size: 26px; }
+.reveal .next { margin-top: 16px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 26px 11px;
+  border: 0;
+  border-radius: 14px;
+  font-family: 'Bungee', Impact, sans-serif;
+  font-size: 22px;
+  cursor: pointer;
+  color: #fff;
+  background: var(--pink);
+  box-shadow: 0 5px 0 #8c1257, 0 0 22px rgba(255, 62, 165, 0.5);
+}
+
+.btn.alt { background: #1a4c63; box-shadow: 0 5px 0 #0b2836, 0 0 18px rgba(41, 231, 255, 0.35); border: 2px solid var(--cyan); }
+.btn.quiet { background: #2b2052; box-shadow: 0 5px 0 #150e2e; font-size: 18px; }
+.btn kbd { font-size: 14px; }
+
+/* Title screen */
+.title { position: absolute; inset: 0; text-align: center; }
+.title .big-script { margin-top: 26px; font-family: 'Pacifico', cursive; font-size: 104px; line-height: 1; color: #ffe7f5; text-shadow: 0 0 8px var(--pink), 0 0 24px var(--pink), 0 0 50px var(--pink); transform: rotate(-4deg); }
+.title .big-block { font-family: 'Bungee', Impact, sans-serif; font-size: 112px; line-height: 0.95; letter-spacing: 6px; color: #eafdff; text-shadow: 0 0 8px var(--cyan), 0 0 26px var(--cyan), 0 0 50px var(--cyan); }
+.title .tagline { margin-top: 12px; font-size: 25px; font-weight: 800; }
+.title .tagline b { color: var(--yellow); }
+.title .modes { display: flex; justify-content: center; gap: 22px; margin-top: 24px; }
+.title .ladder-head { margin-top: 30px; font-family: 'Righteous', sans-serif; font-size: 18px; letter-spacing: 4px; color: var(--muted); }
+.ladder { display: flex; justify-content: center; gap: 14px; margin-top: 12px; }
+.rung {
+  width: 214px;
+  padding: 12px 12px 12px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 2px solid var(--panel-edge);
+  cursor: pointer;
+  text-align: center;
+}
+.rung.chosen { border-color: var(--yellow); box-shadow: 0 0 18px rgba(255, 210, 63, 0.55); }
+.rung.locked { cursor: not-allowed; }
+.rung.locked > * { opacity: 0.42; }
+.rung .rc-badge { margin: 0 auto 8px; }
+.rung .rc-name { font-size: 16px; }
+.rung .status { margin-top: 6px; font-family: 'Righteous', sans-serif; font-size: 14px; letter-spacing: 1px; color: var(--yellow); }
+.title .how { margin-top: 26px; font-size: 18px; font-weight: 700; color: var(--muted); }
+
+/* Final card */
+.final { position: absolute; left: 140px; top: 60px; width: 1000px; height: 680px; padding: 26px 36px; border-radius: 24px; background: rgba(16, 9, 36, 0.98); border: 3px solid var(--pink); box-shadow: 0 0 40px rgba(255, 62, 165, 0.35); text-align: center; }
+.final h1 { margin: 0; font-family: 'Bungee', Impact, sans-serif; font-weight: 400; font-size: 64px; line-height: 1; color: #fff; text-shadow: 0 0 10px var(--pink), 0 0 30px var(--pink); }
+.final h1.lost { text-shadow: 0 0 10px var(--cyan), 0 0 30px var(--cyan); }
+.final .versus { display: flex; justify-content: center; align-items: center; gap: 40px; margin-top: 14px; }
+.final .who { font-family: 'Righteous', sans-serif; font-size: 20px; letter-spacing: 2px; color: var(--muted); }
+.final .score { font-family: 'Bungee', Impact, sans-serif; font-size: 76px; line-height: 1; }
+.final .score.you { color: var(--yellow); text-shadow: 0 0 16px rgba(255, 210, 63, 0.6); }
+.final .dash { font-family: 'Bungee', Impact, sans-serif; font-size: 50px; color: var(--muted); }
+.final .stats { display: flex; justify-content: center; gap: 14px; margin-top: 16px; }
+.final .stat { min-width: 150px; padding: 10px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); }
+.final .stat .n { font-family: 'Bungee', Impact, sans-serif; font-size: 30px; color: #fff; }
+.final .stat .k { font-family: 'Righteous', sans-serif; font-size: 15px; letter-spacing: 2px; color: var(--muted); }
+.final .stat.best .n { font-size: 22px; line-height: 40px; color: var(--yellow); }
+.final .unlock { margin-top: 16px; font-size: 21px; font-weight: 800; color: var(--lime); }
+.final .share { margin: 16px auto 0; width: 640px; padding: 12px 16px; border-radius: 14px; background: #0a0618; border: 1px dashed rgba(188, 174, 232, 0.5); font-family: 'Righteous', sans-serif; font-size: 18px; line-height: 1.45; white-space: pre-line; color: #f1ecff; }
+.final .actions { display: flex; justify-content: center; gap: 16px; margin-top: 18px; }
+.final .mini-board { margin: 14px auto 0; width: 920px; height: 138px; position: relative; }
+.final .mini-board .scoreboard { left: 0; width: 920px; }
