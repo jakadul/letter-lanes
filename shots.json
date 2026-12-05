@@ -1,6 +1,6 @@
 [
-  { "name": "1-cover.jpg", "query": "?shot=cover" },
-  { "name": "2-strike.jpg", "query": "?shot=strike" },
-  { "name": "3-reveal.jpg", "query": "?shot=reveal" },
+  { "name": "1-play.jpg", "query": "?shot=cover" },
+  { "name": "2-title.jpg", "query": "?shot=title" },
+  { "name": "3-strike.jpg", "query": "?shot=strike" },
   { "name": "4-final.jpg", "query": "?shot=final" }
 ]

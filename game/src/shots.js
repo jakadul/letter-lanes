@@ -45,7 +45,10 @@ const SCENES = {
     match.selection = match.you.pinsFor('ground');
     match.refresh();
     match.view.snapAim();
-    setFeedback(match.ui.feedback, 'GROUND leaves P L A Y, and one word clears that. Enter to roll!', 'good');
+    const leave = match.you.standingPins()
+      .filter((pin) => !match.selection.includes(pin))
+      .map((pin) => match.you.letters[pin]);
+    setFeedback(match.ui.feedback, `GROUND leaves ${leave.join(' ').toUpperCase()}. Enter to roll!`, 'good');
     return [1];
   },
 

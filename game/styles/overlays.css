@@ -33,7 +33,7 @@
 
 .overlay { position: absolute; inset: 0; display: none; z-index: 20; }
 .overlay.open { display: block; }
-.overlay.dim { background: rgba(8, 4, 20, 0.93); }
+.overlay.dim { background: rgba(8, 4, 20, 0.972); }
 
 /* Frame reveal: a card over the lane once a frame is done. */
 .reveal {
@@ -88,10 +88,10 @@
 .title .tagline { margin-top: 12px; font-size: 25px; font-weight: 800; }
 .title .tagline b { color: var(--yellow); }
 .title .modes { display: flex; justify-content: center; gap: 22px; margin-top: 24px; }
-.title .ladder-head { margin-top: 30px; font-family: 'Righteous', sans-serif; font-size: 18px; letter-spacing: 4px; color: var(--muted); }
+.title .ladder-head { margin-top: 20px; font-family: 'Righteous', sans-serif; font-size: 17px; letter-spacing: 4px; color: var(--muted); }
 .ladder { display: flex; justify-content: center; gap: 14px; margin-top: 12px; }
 .rung {
-  width: 214px;
+  width: 202px;
   padding: 12px 12px 12px;
   border-radius: 16px;
   background: var(--panel);
@@ -104,8 +104,43 @@
 .rung.locked > * { opacity: 0.42; }
 .rung .rc-badge { margin: 0 auto 8px; }
 .rung .rc-name { font-size: 16px; }
+.rung .rc-nick { font-size: 14px; white-space: nowrap; }
 .rung .status { margin-top: 6px; font-family: 'Righteous', sans-serif; font-size: 14px; letter-spacing: 1px; color: var(--yellow); }
-.title .how { margin-top: 26px; font-size: 18px; font-weight: 700; color: var(--muted); }
+.title .how { margin-top: 12px; font-size: 17px; font-weight: 700; color: var(--muted); }
+
+/* The one-line pitch and its worked example, above the buttons: the twist a first-time player must get in one look. */
+.title .pitch {
+  margin: 10px auto 0;
+  max-width: 860px;
+  padding: 8px 18px 6px;
+  border-radius: 12px;
+  background: rgba(12, 6, 28, 0.92);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #efe9ff;
+}
+.title .pitch b { color: var(--yellow); }
+.title .pitch-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 8px 16px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 62, 165, 0.45);
+  font-family: 'Righteous', sans-serif;
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+.title .pitch-demo .pd-rack { color: var(--ink); }
+.title .pitch-demo .pd-word { color: var(--yellow); }
+.title .pitch-demo .pd-arrow, .title .pitch-demo .pd-plus { color: var(--muted); }
+.title .pitch-demo .pd-clear { color: var(--lime); font-size: 17px; }
+
+.title .controls-line { margin-top: 7px; font-size: 15.5px; font-weight: 700; color: var(--muted); }
+.title .controls-line b { color: var(--cyan); font-family: 'Righteous', sans-serif; }
 
 /* Final card */
 .final { position: absolute; left: 140px; top: 36px; width: 1000px; height: 728px; padding: 22px 36px; border-radius: 24px; background: rgba(16, 9, 36, 0.98); border: 3px solid var(--pink); box-shadow: 0 0 40px rgba(255, 62, 165, 0.35); text-align: center; }
