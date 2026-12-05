@@ -154,7 +154,7 @@ export class Match {
       this.sound.refuse();
       showBanner(this.ui.banner, 'refuse', `${word.toUpperCase()}?`, 'NOT IN THE BOOK');
       renderWordTray(this.ui.tray, { letters: this.spelled, bad: true });
-      setFeedback(this.ui.feedback, `${word.toUpperCase()} is not in the book. Fix it, or try another word.`, 'bad');
+      setFeedback(this.ui.feedback, `${word.toUpperCase()} isn't in the word book. Undo and try another. It costs no ball or points.`, 'bad');
       return;
     }
     await this.throwBall(this.selection.slice(), word);

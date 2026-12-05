@@ -22,6 +22,8 @@
 /* Frame card */
 .frame-card { padding: 10px 14px 12px; }
 .fc-lane { font-family: 'Righteous', sans-serif; font-size: 16px; color: var(--cyan); letter-spacing: 1px; text-transform: uppercase; }
+.shot-turn { font-family: 'Bungee', Impact, sans-serif; font-size: 26px; letter-spacing: 1px; color: var(--yellow); text-align: center; padding: 8px 0; }
+.shot-turn span { color: var(--muted); }
 .fc-main { display: flex; align-items: flex-end; gap: 14px; margin-top: 2px; }
 .fc-label { display: block; font-family: 'Righteous', sans-serif; font-size: 14px; color: var(--muted); letter-spacing: 2px; }
 .fc-num { font-family: 'Bungee', Impact, sans-serif; font-size: 58px; line-height: 0.95; color: var(--yellow); text-shadow: 0 0 14px rgba(255, 210, 63, 0.55); }
@@ -69,9 +71,9 @@
 .rules li {
   counter-increment: step;
   position: relative;
-  min-height: 35px;
-  padding: 0 0 7px 42px;
-  font-size: 17.5px;
+  min-height: 30px;
+  padding: 0 0 4px 38px;
+  font-size: 16.5px;
   font-weight: 700;
   line-height: 1.25;
 }
@@ -92,24 +94,27 @@
   box-shadow: 0 0 10px rgba(255, 62, 165, 0.7);
 }
 .rules li b { color: var(--cyan); }
-.marks-key { display: flex; flex-direction: column; gap: 5px; margin-top: 0; padding-top: 8px; border-top: 1px solid rgba(188, 174, 232, 0.25); }
-.marks-key > div { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; line-height: 1.2; }
+.marks-key { display: flex; flex-direction: column; gap: 3px; margin-top: 0; padding-top: 6px; border-top: 1px solid rgba(188, 174, 232, 0.25); }
+.marks-key > div { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; line-height: 1.2; }
 .marks-key b { color: #fff; }
+.marks-key b.pts { color: var(--yellow); }
+.accept-note { margin-top: 5px; padding: 4px 7px; border-left: 3px solid var(--cyan); background: rgba(41, 231, 255, 0.07); font-size: 12px; font-weight: 700; line-height: 1.2; color: var(--muted); }
+.accept-note b { color: #fff; }
 .mark {
-  width: 32px; height: 32px; flex: none; border-radius: 7px;
-  font-family: 'Bungee', Impact, sans-serif; font-size: 21px; line-height: 33px; text-align: center;
+  width: 26px; height: 26px; flex: none; border-radius: 6px;
+  font-family: 'Bungee', Impact, sans-serif; font-size: 17px; line-height: 27px; text-align: center;
 }
 .mark.strike { background: var(--pink); color: #fff; }
 .mark.spare { background: var(--cyan); color: #04161e; }
 .twist {
-  margin: 8px 0 0;
-  padding: 7px 10px 8px;
+  margin: 6px 0 0;
+  padding: 5px 9px 6px;
   border-radius: 10px;
   background: rgba(255, 62, 165, 0.12);
   border: 2px dashed rgba(255, 62, 165, 0.75);
-  font-size: 15.5px;
+  font-size: 14px;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 .twist-tag {
   display: inline-block;
@@ -130,14 +135,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  margin-top: 7px;
-  padding: 6px 8px;
+  gap: 6px;
+  margin-top: 5px;
+  padding: 4px 7px;
   border-radius: 9px;
   background: rgba(255, 255, 255, 0.07);
   font-family: 'Righteous', sans-serif;
-  font-size: 15px;
-  letter-spacing: 0.5px;
+  font-size: 14px;
+  letter-spacing: 0.4px;
   white-space: nowrap;
 }
 .twist-demo .td-rack { color: var(--ink); }

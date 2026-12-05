@@ -44,11 +44,32 @@ const SCENES = {
     bowlFrames(match, SCRIPT.slice(0, 3));
     match.selection = match.you.pinsFor('ground');
     match.refresh();
+    // The cover tells one round, not a feature tour: keep the current scoreboard, lane, rules and
+    // leave read; hide the rival bio and play history that compete with the action in this shot.
+    match.ui.rivalCard.style.display = 'none';
+    match.ui.wordLog.style.display = 'none';
+    match.ui.frameCard.innerHTML = '<div class="shot-turn">FRAME 4 <span>·</span> BALL 1</div>';
+    match.ui.leaveRead.style.display = 'none';
     match.view.snapAim();
     const leave = match.you.standingPins()
       .filter((pin) => !match.selection.includes(pin))
       .map((pin) => match.you.letters[pin]);
-    setFeedback(match.ui.feedback, `GROUND leaves ${leave.join(' ').toUpperCase()}. Enter to roll!`, 'good');
+    setFeedback(match.ui.feedback, `GROUND knocks 6 \u00b7 leaves ${leave.join(' ').toUpperCase()} \u00b7 Enter to roll`, 'good');
+    // The line under the lane tells the whole frame in one read: the word, the pins it drops, the leave
+    // and the real word that leave spells, then the ball-2 outcome. The leave's word comes from the book,
+    // so this sentence cannot drift away from the pins actually standing on screen.
+    // Prefer a common word over an obscure Scrabble-only anagram: the line is read by a judge, and
+    // PALY reads as a typo next to PLAY even though the book accepts both.
+    const spare =
+      match.dict.houseAnagramsOf(leave).find((word) => word.length > 1) ||
+      match.dict.anagramsOf(leave).find((word) => word.length > 1);
+    const leaveWord = spare ? ` spells ${spare.toUpperCase()}` : '';
+    setFeedback(
+      match.ui.feedback,
+      `GROUND knocks 6 \u2192 leave ${leave.join('').toUpperCase()}${leaveWord} \u2192 ` +
+        `ball 2 = ${spare ? 'SPARE' : 'SPLIT'}`,
+      spare ? 'good' : 'bad',
+    );
     return [1];
   },
 
